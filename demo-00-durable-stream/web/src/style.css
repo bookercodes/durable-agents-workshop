@@ -1,0 +1,302 @@
+:root {
+  color: #202124;
+  background: #f6f7f8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #d7dadd;
+  border-radius: 7px;
+  color: #34373a;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: #aeb3b8;
+  background: #f8f9fa;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1769e0;
+  outline-offset: 2px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(100%, 960px);
+  height: 100dvh;
+  margin: 0 auto;
+  border-right: 1px solid #e0e2e5;
+  border-left: 1px solid #e0e2e5;
+  background: #fff;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e0e2e5;
+}
+
+.status-details {
+  display: grid;
+  grid-template-columns: 120px minmax(160px, 1fr) 92px;
+  flex: 1;
+  gap: 24px;
+  min-width: 0;
+  margin: 0;
+}
+
+.status-details div {
+  min-width: 0;
+}
+
+.status-details dt {
+  margin-bottom: 4px;
+  color: #777c82;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-details dd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a8adb2;
+}
+
+[data-state="connected"] .status-dot,
+[data-state="complete"] .status-dot {
+  background: #1f9d67;
+}
+
+[data-state="connecting"] .status-dot,
+[data-state="stopping"] .status-dot {
+  background: #d8971b;
+}
+
+[data-state="disconnected"] .status-dot,
+[data-state="connection-error"] .status-dot {
+  background: #d84b40;
+}
+
+[data-state="stopped"] .status-dot {
+  background: #777c82;
+}
+
+.connection-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.connection-actions button {
+  min-height: 34px;
+  padding: 0 11px;
+}
+
+.chat {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.messages {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 36px 24px;
+}
+
+.conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(100%, 720px);
+  margin: 0 auto;
+}
+
+.message {
+  max-width: min(82%, 620px);
+}
+
+.message span {
+  display: block;
+  margin-bottom: 7px;
+  color: #6f7479;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.message p {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.user-message {
+  align-self: flex-end;
+}
+
+.user-message span {
+  text-align: right;
+}
+
+.user-message p {
+  padding: 12px 16px;
+  border-radius: 16px 16px 4px 16px;
+  background: #e9eff8;
+}
+
+.assistant-message {
+  align-self: flex-start;
+}
+
+.assistant-message p {
+  padding: 14px 16px;
+  border: 1px solid #e0e2e5;
+  border-radius: 4px 16px 16px 16px;
+  background: #fff;
+}
+
+.search-activity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #6f7479;
+  font-size: 13px;
+}
+
+.search-activity span {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  border: 1px solid #777c82;
+  border-radius: 50%;
+}
+
+.empty-state {
+  margin: 18vh auto 0;
+  color: #858a90;
+  text-align: center;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 18px 20px 22px;
+}
+
+.composer textarea {
+  min-height: 54px;
+  max-height: 150px;
+  resize: none;
+  padding: 15px 16px;
+  border: 1px solid #d7dadd;
+  border-radius: 12px;
+  color: inherit;
+  background: #fff;
+  line-height: 1.45;
+}
+
+.composer button {
+  align-self: stretch;
+  min-width: 76px;
+  border-color: #1769e0;
+  color: #fff;
+  background: #1769e0;
+}
+
+.composer button:hover:not(:disabled) {
+  border-color: #1259c3;
+  background: #1259c3;
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    border: 0;
+  }
+
+  .status-bar {
+    align-items: flex-end;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .status-details {
+    grid-template-columns: 1fr 72px;
+    gap: 10px 16px;
+  }
+
+  .status-details div:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .connection-actions {
+    flex-direction: column;
+  }
+
+  .connection-actions button {
+    min-height: 30px;
+  }
+
+  .messages {
+    padding: 24px 16px;
+  }
+
+  .message {
+    max-width: 90%;
+  }
+
+  .composer {
+    padding: 12px;
+  }
+}

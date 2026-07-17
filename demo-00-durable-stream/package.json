@@ -1,0 +1,28 @@
+{
+  "name": "mastra-durable-agent-reconnect",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "mastra dev",
+    "dev:web": "pnpm --dir web dev",
+    "build": "mastra build",
+    "build:web": "pnpm --dir web build",
+    "typecheck": "tsc --noEmit && pnpm --dir web typecheck"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@mastra/core": "1.51.0",
+    "@mastra/mcp": "1.14.0",
+    "@mastra/memory": "1.23.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.7",
+    "mastra": "1.19.0",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@10.18.2"
+}
